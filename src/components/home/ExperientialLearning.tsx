@@ -11,23 +11,82 @@ if (typeof window !== "undefined") {
 }
 
 const cardsData = [
-  // 1. MASTERCLASS (2 items, single image)
+  // 1. MASTERCLASS (2 items)
   {
     title: "Digital Marketing Careers In The AI Era",
-    speaker: "Mr. Viken Shah",
+    speaker: "Mr. Viken Shah, Founder of Jaybee Digital",
     category: "Masterclass",
     description: "IMSR hosted an insightful masterclass on Digital Marketing Careers in the AI Era, exploring essential digital skills, freelancing opportunities, and real-world marketing challenges.",
-    image: "/images/experiential-learning/masterclass/viken-shah-1.jpg"
+    image: "/images/experiential-learning/masterclass/Viken-shah-new.webp"
   },
   {
     title: "AI & Digital Transformation: Shaping Customer Experience",
     speaker: "Mr. Unnat Khetan",
     category: "Masterclass",
     description: "An inspiring masterclass bridging classroom learning with practical applications in digital transformation, consulting careers, and AI-enabled customer experiences.",
-    image: "/images/experiential-learning/masterclass/unnat-khetan-1.jpg"
+    image: "/images/experiential-learning/masterclass/Unnat-Khetan.webp"
   },
 
-  // 2. SPORTS CLUB (2 items, single image)
+  // 2. INDUSTRY VISIT (1 item)
+  {
+    title: "Akshaya Patra Foundation",
+    speaker: "Industrial Experience Mandates",
+    category: "Industry Visit",
+    description: "Students visited the Akshaya Patra Foundation to observe large-scale kitchen operations, logistics management, quality standards, and how social enterprises deliver high-impact community initiatives efficiently.",
+    image: "/images/experiential-learning/industry-visit/Akshaya-Patra-Foundation-new.webp"
+  },
+
+  // 3. ACADEMY-BASED LEARNING (1 item)
+  {
+    title: "Educational Visit - Radio Mirchi Studio",
+    speaker: "",
+    category: "Academy-Based Learning",
+    description: "Students gained real-world industry exposure through an educational visit to the Radio Mirchi Studio, exploring broadcasting workflows, live audio production, and mass media operations.",
+    image: "/images/experiential-learning/educational-visit/radio-mirchi-1.jpg"
+  },
+
+  // 4. WORKSHOP (1 item)
+  {
+    title: "Karate Workshop",
+    speaker: "",
+    category: "Workshop",
+    description: "An interactive hands-on Karate workshop focused on discipline, fitness, focus, and practical self-defense techniques. (Dummy content — to be updated later.)",
+    image: "/images/experiential-learning/workshop/Karata.webp"
+  },
+
+  // 5. VIBRANCE CULTURAL CLUB (2 items)
+  {
+    title: "Teachers Day Celebration & Cultural Showcase",
+    speaker: "Vibrance Cultural Club",
+    category: "Vibrance Cultural Club",
+    description: "Students celebrated Teachers' Day with heartfelt appreciation, enjoying choreographed dance, musical tributes, engaging activities, and memorable celebrations.",
+    image: "/images/experiential-learning/cultural-club/teachers-day-1.jpg"
+  },
+  {
+    title: "Youth Talent & Performing Arts Showcase",
+    speaker: "Vibrance Cultural Club",
+    category: "Vibrance Cultural Club",
+    description: "An energetic campus cultural gathering spotlighting musical ensembles, creative performances, and artistic expression among IMSR undergraduates.",
+    image: "/images/experiential-learning/cultural-club/Garba.webp"
+  },
+
+  // 6. SAHYOG CLUB (CSR) (2 items)
+  {
+    title: "Beach Cleaning & Marine Conservation Drive",
+    speaker: "Sahyog Club (CSR Initiative)",
+    category: "Sahyog Club (CSR)",
+    description: "As part of its CSR initiative, IMSR organized a Beach Cleaning Drive at Marve Beach to promote environmental sustainability, civic action, and community responsibility.",
+    image: "/images/experiential-learning/sahyog-club/beach-cleaning-1.jpg"
+  },
+  {
+    title: "Environmental Sustainability & Clean Action",
+    speaker: "Sahyog Club (CSR Initiative)",
+    category: "Sahyog Club (CSR)",
+    description: "Students actively participated in a cleanliness drive at Sanjay Gandhi National Park to promote environmental sustainability, biodiversity awareness, and responsible civic action.",
+    image: "/images/experiential-learning/csr/Sunjay-Gandhi-National-Park-Cleaness.webp"
+  },
+
+  // 7. SPORTS CLUB (2 items)
   {
     title: "Apex Badminton League 2026",
     speaker: "FitFuture Sports Club",
@@ -41,54 +100,6 @@ const cardsData = [
     category: "Sports Club",
     description: "A thrilling sporting tournament at the Elite Kho-Kho Premier League, bringing together teamwork, competitive energy, tactical agility, and sports excellence.",
     image: "/images/experiential-learning/sports-club/kho-kho-league-1.jpg"
-  },
-
-  // 3. CULTURAL CLUB (2 items, single image)
-  {
-    title: "Teachers Day Celebration & Cultural Showcase",
-    speaker: "Vibrance Cultural Club",
-    category: "Cultural Club",
-    description: "Students celebrated Teachers' Day with heartfelt appreciation, enjoying choreographed dance, musical tributes, engaging activities, and memorable celebrations.",
-    image: "/images/experiential-learning/cultural-club/teachers-day-1.jpg"
-  },
-  {
-    title: "Youth Talent & Performing Arts Showcase",
-    speaker: "Vibrance Cultural Club",
-    category: "Cultural Club",
-    description: "An energetic campus cultural gathering spotlighting musical ensembles, creative performances, and artistic expression among IMSR undergraduates.",
-    image: "/images/student-life/activity/activity-top.jpg"
-  },
-
-  // 4. COMMUNITY SERVICE / SAHYOG CLUB (2 items, single image)
-  {
-    title: "Beach Cleaning & Marine Conservation Drive",
-    speaker: "Sahyog Club (CSR Initiative)",
-    category: "Community Service",
-    description: "As part of its CSR initiative, IMSR organized a Beach Cleaning Drive at Marve Beach to promote environmental sustainability, civic action, and community responsibility.",
-    image: "/images/experiential-learning/sahyog-club/beach-cleaning-1.jpg"
-  },
-  {
-    title: "Environmental Sustainability & Clean Shoreline Action",
-    speaker: "Sahyog Club (CSR Initiative)",
-    category: "Community Service",
-    description: "Students actively engaged with local environmental stakeholders to foster awareness and sustainable coastal conservation practices.",
-    image: "/images/experiential-learning/sahyog-club/beach-cleaning-2.jpg"
-  },
-
-  // 5. EDUCATIONAL / INDUSTRY VISIT (2 items, single image)
-  {
-    title: "Educational Visit - Radio Mirchi Studio",
-    speaker: "Ms. Rashmi Raja",
-    category: "Industry Visit",
-    description: "Students gained real-world industry exposure through an educational visit to the Radio Mirchi Studio, exploring broadcasting workflows, live audio production, and mass media operations.",
-    image: "/images/experiential-learning/educational-visit/radio-mirchi-1.jpg"
-  },
-  {
-    title: "Industrial Visit To Parle & Jayesh Industries",
-    speaker: "Industrial Experience Mandates",
-    category: "Industry Visit",
-    description: "Across global business hubs and plant floors, experience how corporate enterprises build, scale, and manage supply chains and distribution across commercial markets.",
-    image: "/images/new-folder/PARLE.jpg"
   }
 ];
 

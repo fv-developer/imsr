@@ -4,7 +4,6 @@ import React, { useEffect, useRef } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { BadgeCheck } from "lucide-react";
 import SplitText from "@/components/ui/SplitText";
 
 if (typeof window !== "undefined") {
@@ -229,37 +228,44 @@ export default function StatsOverview() {
               </p>
               
               {/* Recognition Badge (Desktop view) */}
-              <div className="hidden lg:flex mt-5 sm:mt-6 items-center gap-10 xl:gap-12">
-                <div className="flex flex-col items-start gap-2">
-                  <div>
-                    <span className="text-[13px] font-kanit font-light uppercase tracking-wider text-zinc-400">Recognition by</span>
-                    <span className="block text-[20px] sm:text-[22px] font-sans font-medium text-zinc-900 mt-0.5">University of Mumbai</span>
-                  </div>
-                  {/* AICTE Approved Box */}
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-emerald-50 border border-emerald-200/90 text-emerald-900 text-xs sm:text-[13px] font-sans font-medium shadow-xs">
-                    <BadgeCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-                    <span>AICTE Approved</span>
-                  </div>
-                </div>
-                {/* University of Mumbai & AICTE logos - clean fitted boxes without vertical empty space */}
-                <div className="flex items-center gap-4 flex-shrink-0">
-                  <div className="relative w-21 h-21 flex-shrink-0">
+              <div className="hidden lg:flex items-start gap-8 xl:gap-10 mt-6">
+                <div className="flex flex-col items-center text-center gap-2">
+                  <div className="relative w-20 h-20 flex-shrink-0">
                     <Image
                       src="/images/home/mumbai-university.jpg"
                       alt="University of Mumbai Logo"
                       fill
-                      sizes="84px"
+                      sizes="80px"
                       className="object-contain"
                     />
                   </div>
-                  <div className="relative w-21 h-21 flex-shrink-0">
+                  <div className="flex flex-col items-center">
+                    <span className="text-[12px] font-kanit font-light uppercase tracking-wider text-zinc-400">
+                      Recognition by
+                    </span>
+                    <span className="text-[15px] sm:text-[16px] font-sans font-medium text-zinc-900 leading-snug">
+                      University of Mumbai
+                    </span>
+                  </div>
+                </div>
+
+                <div className="flex flex-col items-center text-center gap-2">
+                  <div className="relative w-20 h-20 flex-shrink-0">
                     <Image
                       src="/images/home/AICTE.png"
                       alt="AICTE Logo"
                       fill
-                      sizes="84px"
+                      sizes="80px"
                       className="object-contain"
                     />
+                  </div>
+                  <div className="flex flex-col items-center">
+                    <span className="text-[12px] font-kanit font-light uppercase tracking-wider text-zinc-400">
+                      Approved by
+                    </span>
+                    <span className="text-[15px] sm:text-[16px] font-sans font-medium text-zinc-900 leading-snug">
+                      AICTE
+                    </span>
                   </div>
                 </div>
               </div>
@@ -269,7 +275,7 @@ export default function StatsOverview() {
             <button 
               type="button"
               onClick={scrollToBookingForm}
-              className="hidden lg:flex group btn-bubble-fill relative overflow-hidden items-center justify-between gap-6 px-6 py-2.5 rounded-full border border-[#5a234f] text-[#5a234f] font-kanit font-medium text-[14px] uppercase tracking-wider select-none cursor-pointer mt-4 sm:mt-5 transition-colors duration-300 shadow-sm"
+              className="hidden lg:flex group btn-bubble-fill relative overflow-hidden items-center justify-between gap-6 px-6 py-2.5 rounded-full border border-[#5a234f] text-[#5a234f] font-kanit font-medium text-[14px] uppercase tracking-wider select-none cursor-pointer mt-6 transition-colors duration-300 shadow-sm"
               onMouseEnter={(e) => {
                 const rect = e.currentTarget.getBoundingClientRect();
                 const x = e.clientX - rect.left;
@@ -336,7 +342,7 @@ export default function StatsOverview() {
             {/* Bottom Row: Orange 20+ Programs Card & Blue 35+ Industry Experts Card */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 items-stretch">
               
-              {/* 1. Ochre / Mustard Orange Card (20+ Programs) with Dynamic Concentric Circle Effects */}
+              {/* 1. Ochre / Mustard Orange Card (15+ Programs) with Dynamic Concentric Circle Effects */}
               <div 
                 className="stat-anim-item relative overflow-hidden rounded-[18px] p-7 md:p-8 text-white flex flex-col justify-between shadow-xl min-h-[235px] cursor-pointer group"
                 style={{
@@ -353,7 +359,7 @@ export default function StatsOverview() {
                 {/* Top Stat Info */}
                 <div className="relative z-10">
                   <div className="flex items-baseline font-display font-medium text-white text-5xl sm:text-6xl tracking-tight leading-none">
-                    <span className="counter-num" data-target="20">0</span>
+                    <span className="counter-num" data-target="15">0</span>
                     <span className="text-4xl sm:text-5xl ml-1 font-light">+</span>
                   </div>
                   <div className="mt-3 text-[14px] font-display font-medium uppercase tracking-wider text-white/95">
@@ -433,36 +439,44 @@ export default function StatsOverview() {
         {/* Mobile View - Recognition Badge & Inquire Button (below section grid) */}
         <div className="mt-10 flex flex-col gap-6 lg:hidden items-start">
           {/* Recognition Badge */}
-          <div className="flex flex-wrap items-center gap-5 sm:gap-12">
-            <div className="flex flex-col items-start gap-2">
-              <div>
-                <span className="text-[13px] font-kanit font-light uppercase tracking-wider text-zinc-400">Recognition by</span>
-                <span className="block text-[20px] sm:text-[22px] font-sans font-medium text-zinc-900 mt-0.5">University of Mumbai</span>
-              </div>
-              {/* AICTE Approved Box */}
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-emerald-50 border border-emerald-200/90 text-emerald-900 text-xs sm:text-[13px] font-sans font-medium shadow-xs">
-                <BadgeCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>AICTE Approved</span>
-              </div>
-            </div>
-            <div className="flex items-center gap-3 sm:gap-4 flex-shrink-0">
-              <div className="relative w-16 h-16 sm:w-21 sm:h-21 flex-shrink-0">
+          <div className="flex flex-wrap items-start gap-6 sm:gap-10">
+            <div className="flex flex-col items-center text-center gap-2">
+              <div className="relative w-16 h-16 sm:w-20 sm:h-20 flex-shrink-0">
                 <Image
                   src="/images/home/mumbai-university.jpg"
                   alt="University of Mumbai Logo"
                   fill
-                  sizes="84px"
+                  sizes="80px"
                   className="object-contain"
                 />
               </div>
-              <div className="relative w-16 h-16 sm:w-21 sm:h-21 flex-shrink-0">
+              <div className="flex flex-col items-center">
+                <span className="text-[12px] font-kanit font-light uppercase tracking-wider text-zinc-400">
+                  Recognition by
+                </span>
+                <span className="text-[14px] sm:text-[16px] font-sans font-medium text-zinc-900 leading-snug">
+                  University of Mumbai
+                </span>
+              </div>
+            </div>
+
+            <div className="flex flex-col items-center text-center gap-2">
+              <div className="relative w-16 h-16 sm:w-20 sm:h-20 flex-shrink-0">
                 <Image
                   src="/images/home/AICTE.png"
                   alt="AICTE Logo"
                   fill
-                  sizes="84px"
+                  sizes="80px"
                   className="object-contain"
                 />
+              </div>
+              <div className="flex flex-col items-center">
+                <span className="text-[12px] font-kanit font-light uppercase tracking-wider text-zinc-400">
+                  Approved by
+                </span>
+                <span className="text-[14px] sm:text-[16px] font-sans font-medium text-zinc-900 leading-snug">
+                  AICTE
+                </span>
               </div>
             </div>
           </div>

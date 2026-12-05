@@ -48,7 +48,7 @@ const TESTIMONIALS: Testimonial[] = [
   {
     name: "Samiksha Jain",
     src: "https://admission.futurevarsity.org/wp-content/uploads/2026/03/Samiksha-Jain.mp4",
-    program: "Bussiness Administration",
+    program: "Business Administration",
     tag: "MANAGEMENT & LEADERSHIP",
     bgGradient: "from-rose-950/40 via-[#1f050e]/70 to-[#08090c]",
     course: "B. Com Student"
@@ -358,13 +358,6 @@ export default function StudentTestimonials() {
                         setIsHovered(false);
                       }}
                     >
-                      {/* Card Top: Program Title positioned at the top, styled precisely */}
-                      <div className="text-center w-full">
-                        <h4 className="font-display font-semibold text-[18px] uppercase tracking-[1.4px] leading-[18px] text-center text-white opacity-95 group-hover:opacity-100 transition-opacity duration-300 drop-shadow-md">
-                          {item.program}
-                        </h4>
-                      </div>
-
                       {/* Card Center: Centered Play Button Overlay with Lucide Play Icon (glowing pulse effect removed) */}
                       <div className="flex-grow flex items-center justify-center relative w-full">
                         <div className="relative flex items-center justify-center">
@@ -385,16 +378,11 @@ export default function StudentTestimonials() {
                         </div>
                       </div>
 
-                      {/* Card Bottom: Student Details (centered play button removed from here) */}
-                      <div className="flex items-end justify-between mt-auto w-full">
-                        <div className="text-left">
-                          <span className="text-[12px] font-sans tracking-wide text-white uppercase font-normal">
-                            {item.course}
-                          </span>
-                          <h5 className="font-sans font-medium text-white text-lg sm:text-[19px] leading-tight mt-0.5">
-                            {item.name}
-                          </h5>
-                        </div>
+                      {/* Card Bottom: Program Topic */}
+                      <div className="mt-auto w-full text-center">
+                        <h4 className="font-display font-semibold text-[16px] sm:text-[17px] uppercase tracking-[1.3px] leading-snug text-white opacity-95 group-hover:opacity-100 transition-opacity duration-300 drop-shadow-md">
+                          {item.program}
+                        </h4>
                       </div>
                     </div>
                   )}

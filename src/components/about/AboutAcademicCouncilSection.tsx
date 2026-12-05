@@ -34,46 +34,9 @@ export interface CouncilMember {
   image: string;
 }
 
-export type TabCategory = "founding" | "academicians" | "experts" | "mentors";
+export type TabCategory = "academicians" | "faculty" | "experts";
 
 const COUNCIL_DATA: Record<TabCategory, CouncilMember[]> = {
-  founding: [
-    {
-      id: "f1",
-      name: "Dr. Vikramaditya Roy",
-      role: "Founding Academic Dean",
-      credentials: "Former Director of Management Studies, IIT Bombay | PhD IIM Ahmedabad",
-      image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=800&auto=format&fit=crop",
-    },
-    {
-      id: "f2",
-      name: "Prof. Sunita Deshmukh",
-      role: "Co-Founder & Vice Chair",
-      credentials: "Ex-Dean of Executive Education, ISB | Senior Research Fellow, Oxford",
-      image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=800&auto=format&fit=crop",
-    },
-    {
-      id: "f3",
-      name: "Dr. Edward Rogers",
-      role: "Chief Academic Officer",
-      credentials: "Former Chief Knowledge Officer, NASA Goddard Space Flight Center",
-      image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=800&auto=format&fit=crop",
-    },
-    {
-      id: "f4",
-      name: "Dr. Daniel Garrett",
-      role: "Strategic Academic Advisor",
-      credentials: "Executive Director, Cornell University International Business Program",
-      image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=800&auto=format&fit=crop",
-    },
-    {
-      id: "f5",
-      name: "Prof. Arvind Subramanian",
-      role: "Distinguished Founding Fellow",
-      credentials: "Former Chief Economic Advisor | Fellow, Harvard Kennedy School",
-      image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=800&auto=format&fit=crop",
-    },
-  ],
   academicians: [
     {
       id: "a1",
@@ -109,6 +72,71 @@ const COUNCIL_DATA: Record<TabCategory, CouncilMember[]> = {
       role: "Head of Experiential Learning",
       credentials: "PhD Organizational Behavior, Kellogg School of Management",
       image: "https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?q=80&w=800&auto=format&fit=crop",
+    },
+  ],
+  faculty: [
+    {
+      id: "fac1",
+      name: "Dr. Leena Jagawat",
+      role: "Faculty — Management Studies",
+      credentials: "IMSR Faculty | Academic Mentor & Subject Matter Expert",
+      image: "/images/faculty/DR-Leena-Jagawat.webp",
+    },
+    {
+      id: "fac2",
+      name: "Dr. Tarveen Kaur",
+      role: "Faculty — Management Studies",
+      credentials: "IMSR Faculty | Academic Mentor & Subject Matter Expert",
+      image: "/images/faculty/DR-Tarveen-Kaur.png",
+    },
+    {
+      id: "fac3",
+      name: "Amrita Bhatheja",
+      role: "Faculty — Business & Communication",
+      credentials: "IMSR Faculty | Academic Mentor & Subject Matter Expert",
+      image: "/images/faculty/Amrita-Bhatheja.webp",
+    },
+    {
+      id: "fac4",
+      name: "Bhavik Upadhyay",
+      role: "Faculty — Finance & Strategy",
+      credentials: "IMSR Faculty | Academic Mentor & Subject Matter Expert",
+      image: "/images/faculty/Bhavik-Upadhyay.webp",
+    },
+    {
+      id: "fac5",
+      name: "Kashvi Desai",
+      role: "Faculty — Marketing & Branding",
+      credentials: "IMSR Faculty | Academic Mentor & Subject Matter Expert",
+      image: "/images/faculty/Kashvi-Desai.webp",
+    },
+    {
+      id: "fac6",
+      name: "Kushal Shah",
+      role: "Faculty — Operations & Analytics",
+      credentials: "IMSR Faculty | Academic Mentor & Subject Matter Expert",
+      image: "/images/faculty/Kushal-Shah.png",
+    },
+    {
+      id: "fac7",
+      name: "Mamta Kesarkar",
+      role: "Faculty — Human Resources",
+      credentials: "IMSR Faculty | Academic Mentor & Subject Matter Expert",
+      image: "/images/faculty/Mamta-Kesarkar.png",
+    },
+    {
+      id: "fac8",
+      name: "Reshma Hari",
+      role: "Faculty — Organizational Studies",
+      credentials: "IMSR Faculty | Academic Mentor & Subject Matter Expert",
+      image: "/images/faculty/Reshma-Hari.webp",
+    },
+    {
+      id: "fac9",
+      name: "Sunila Deodhar",
+      role: "Faculty — Economics & Policy",
+      credentials: "IMSR Faculty | Academic Mentor & Subject Matter Expert",
+      image: "/images/faculty/Sunila-Deodhar.png",
     },
   ],
   experts: [
@@ -148,54 +176,16 @@ const COUNCIL_DATA: Record<TabCategory, CouncilMember[]> = {
       image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=800&auto=format&fit=crop",
     },
   ],
-  mentors: [
-    {
-      id: "m1",
-      name: "Mr. Pratham Mittal",
-      role: "Entrepreneurship Mentor",
-      credentials: "Founder, Outgrow | Angel Investor & Startup Incubator Mentor",
-      image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=800&auto=format&fit=crop",
-    },
-    {
-      id: "m2",
-      name: "Ms. Priyanka Sen Gupta",
-      role: "Executive Leadership Coach",
-      credentials: "Former Chief Human Resources Officer, Unilever South Asia",
-      image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=800&auto=format&fit=crop",
-    },
-    {
-      id: "m3",
-      name: "Dr. Rohan Bansal",
-      role: "Global Alumni Mentor",
-      credentials: "Senior Product Lead, Google AI | Stanford Executive Scholar",
-      image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=800&auto=format&fit=crop",
-    },
-    {
-      id: "m4",
-      name: "Ms. Neha Singhania",
-      role: "Venture Mentor",
-      credentials: "Co-Founder, Catalyst Ventures | Mentor at NITI Aayog Atal Innovation",
-      image: "https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?q=80&w=800&auto=format&fit=crop",
-    },
-    {
-      id: "m5",
-      name: "Mr. Aditya Vardhan",
-      role: "Corporate Finance Mentor",
-      credentials: "Former Managing Director, Goldman Sachs | Strategic Growth Mentor",
-      image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=800&auto=format&fit=crop",
-    },
-  ],
 };
 
 const TABS: { key: TabCategory; label: string }[] = [
-  { key: "founding", label: "Founding Academic Council" },
   { key: "academicians", label: "Academicians" },
+  { key: "faculty", label: "Faculty" },
   { key: "experts", label: "Industry Experts" },
-  { key: "mentors", label: "Mentors" },
 ];
 
 export default function AboutAcademicCouncilSection() {
-  const [activeTab, setActiveTab] = useState<TabCategory>("founding");
+  const [activeTab, setActiveTab] = useState<TabCategory>("academicians");
   const sectionRef = useRef<HTMLElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const scrollContainerRef = useRef<HTMLDivElement>(null);

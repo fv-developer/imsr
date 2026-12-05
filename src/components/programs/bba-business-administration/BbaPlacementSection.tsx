@@ -58,7 +58,7 @@ const STUDENTS_PLACED_DATA: StudentPlacementData[] = [
     photo: "/images/industry-placment/Bhumi Mishra.png",
     company: "Messe Muechen",
     companyLogoBg: "from-[#ec4899] to-[#a855f7]",
-    package: "4,04,560",
+    package: "4.05 LPA",
     role: "Brand Executive - MARCOM",
     batch: "BBA 2024",
   },
@@ -294,16 +294,11 @@ export default function BbaPlacementSection() {
                   </p>
                 </div>
 
-                {/* FOOTER COMPANY & BATCH INFO (NO LOGO, ONLY COMPANY NAME) */}
+                {/* FOOTER COMPANY INFO (NO LOGO, ONLY COMPANY NAME) */}
                 <div className="pt-4 mt-2 border-t border-white/10 flex items-center justify-between gap-2">
                   <span className="text-xs sm:text-sm font-semibold text-white/95 truncate" title={student.company}>
                     {student.company}
                   </span>
-                  {student.batch && (
-                    <span className="text-[11px] text-white/60 font-normal shrink-0">
-                      {student.batch}
-                    </span>
-                  )}
                 </div>
               </div>
             ))}
