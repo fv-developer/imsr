@@ -37,6 +37,7 @@ jobs:
       - name: Build with Next.js
         env:
           GITHUB_PAGES: "true"
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
         run: npm run build
 
       - name: Add .nojekyll for GitHub Pages
