@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const isGithubPages = process.env.GITHUB_PAGES === "true";
-const repoBasePath = "/imsr";
+const repoBasePath = "/new-imsr-website";
 
 const nextConfig: NextConfig = {
   output: "export",
