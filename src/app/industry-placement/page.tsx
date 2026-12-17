@@ -8,7 +8,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ChevronRight } from "lucide-react";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
-import BackToTop from "@/components/layout/BackToTop";
 
 import CampusPlacementSection from "@/components/industry/CampusPlacementSection";
 import OurRecruitersSection from "@/components/industry/OurRecruitersSection";
@@ -175,7 +174,6 @@ export default function IndustryPlacementPage() {
       <Footer />
 
       {/* BACK TO TOP BUTTON */}
-      <BackToTop />
     </div>
   );
 }

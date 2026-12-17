@@ -74,7 +74,7 @@ export default function FAQs({
             <p className="text-zinc-400 mt-8 hidden md:block text-sm font-sans font-light">
               Can’t find what you’re looking for? Reach out to our{' '}
               <Link
-                href="/#contact"
+                href="/contact-us"
                 className="text-[#00bcda] font-medium hover:underline"
               >
                 admissions desk
@@ -114,7 +114,7 @@ export default function FAQs({
           <p className="text-zinc-400 mt-6 md:hidden text-sm">
             Can&apos;t find what you&apos;re looking for? Contact our{' '}
             <Link
-              href="/#contact"
+              href="/contact-us"
               className="text-[#00bcda] font-medium hover:underline"
             >
               counselling team

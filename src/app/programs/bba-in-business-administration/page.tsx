@@ -1,22 +1,43 @@
 "use client";
 
 import React from "react";
+import dynamic from "next/dynamic";
 import Header from "@/components/layout/Header";
 import BbaBusinessAdminHeroSection from "@/components/programs/bba-business-administration/BbaBusinessAdminHeroSection";
 import ProgramSubNav from "@/components/programs/bba-business-administration/ProgramSubNav";
 import BbaOverviewSection from "@/components/programs/bba-business-administration/BbaOverviewSection";
 import BbaCareerStatsSection from "@/components/programs/bba-business-administration/BbaCareerStatsSection";
-import BbaCurriculumSection from "@/components/programs/bba-business-administration/BbaCurriculumSection";
-import BbaExperienceLearningSection from "@/components/programs/bba-business-administration/BbaExperienceLearningSection";
-import ScholarshipOffersSection from "@/components/programs/templates/ScholarshipOffersSection";
-import BbaPlacementSection from "@/components/programs/bba-business-administration/BbaPlacementSection";
-import StudentSuccessStories from "@/components/home/StudentSuccessStories";
-import PlacementPartners from "@/components/home/PlacementPartners";
-import BookingSection from "@/components/home/BookingSection";
-import FAQs from "@/components/ui/text-reveal-faqs";
 import { BBA_BUSINESS_ADMIN_FAQS } from "@/data/faqsData";
 import Footer from "@/components/layout/Footer";
-import BackToTop from "@/components/layout/BackToTop";
+
+const BbaCurriculumSection = dynamic(
+  () =>
+    import(
+      "@/components/programs/bba-business-administration/BbaCurriculumSection"
+    )
+);
+const BbaExperienceLearningSection = dynamic(
+  () =>
+    import(
+      "@/components/programs/bba-business-administration/BbaExperienceLearningSection"
+    )
+);
+const ScholarshipOffersSection = dynamic(
+  () => import("@/components/programs/templates/ScholarshipOffersSection")
+);
+const BbaPlacementSection = dynamic(
+  () =>
+    import(
+      "@/components/programs/bba-business-administration/BbaPlacementSection"
+    )
+);
+const PlacementPartners = dynamic(
+  () => import("@/components/home/PlacementPartners")
+);
+const BookingSection = dynamic(
+  () => import("@/components/home/BookingSection")
+);
+const FAQs = dynamic(() => import("@/components/ui/text-reveal-faqs"));
 
 export default function BbaBusinessAdminPage() {
   return (
@@ -66,8 +87,6 @@ export default function BbaBusinessAdminPage() {
       {/* FOOTER */}
       <Footer />
 
-      {/* BACK TO TOP */}
-      <BackToTop />
     </main>
   );
 }

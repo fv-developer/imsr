@@ -42,7 +42,7 @@ export const ARTICLES_DATA: Article[] = [
     isFeatured: true,
     tags: ["AI Strategy", "Business Leadership", "Innovation", "Management"],
     content: `
-      <p>Artificial Intelligence has moved from speculative technology to the core operating system of modern business enterprise. At the Institute of Management Studies and Research (IMSR), we believe that managing AI-driven transformation requires more than technical literacy—it demands strategic foresight, ethical clarity, and adaptive leadership.</p>
+      <p>Artificial Intelligence has moved from speculative technology to the core operating system of modern business enterprise. At the Institute of Management Studies and Research (IMSR), we believe that managing AI-driven transformation requires more than technical literacy-it demands strategic foresight, ethical clarity, and adaptive leadership.</p>
 
       <h2>The Rise of Executive Algorithmic Decision-Making</h2>
       <p>Modern executives are increasingly tasked with overseeing autonomous data pipelines, predictive customer analytics, and algorithmic supply chains. Rather than replacing human intuition, AI elevates the role of leadership to high-level strategic governance and value creation.</p>
@@ -106,7 +106,7 @@ export const ARTICLES_DATA: Article[] = [
     isFeatured: false,
     tags: ["Technology", "Scalability", "Digital Growth"],
     content: `
-      <p>Scalability is no longer just a technical engineering metric—it is the foundational metric of modern business survival. As consumer demands shift overnight, organizations must build architecture that expands seamlessly without proportional cost increases.</p>
+      <p>Scalability is no longer just a technical engineering metric-it is the foundational metric of modern business survival. As consumer demands shift overnight, organizations must build architecture that expands seamlessly without proportional cost increases.</p>
 
       <h2>Building Agility into Organizational DNA</h2>
       <p>Agile frameworks allow cross-functional management teams to iterate rapidly, test market hypotheses, and pivot based on real-time feedback loops. At IMSR, experiential learning modules immerse students in live project management sprints.</p>

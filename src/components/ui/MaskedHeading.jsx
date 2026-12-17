@@ -319,6 +319,7 @@ const MaskedHeading = ({
                 className="block w-full h-full object-cover select-none transition-opacity duration-500"
                 src={src}
                 poster={poster}
+                preload="metadata"
                 autoPlay
                 muted
                 loop

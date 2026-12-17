@@ -1,40 +1,35 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import AboutStickyStorySection from "@/components/about/AboutStickyStorySection";
-import AboutImageTextRevealSection from "@/components/about/AboutImageTextRevealSection";
-import AboutBentoGridSection from "@/components/about/AboutBentoGridSection";
-import AboutVisionMissionParallax from "@/components/about/AboutVisionMissionParallax";
-import AboutAcademicCouncilSection from "@/components/about/AboutAcademicCouncilSection";
-import FAQs from "@/components/ui/text-reveal-faqs";
-import { ABOUT_US_FAQS } from "@/data/faqsData";
+import HeroSplitWords from "@/components/ui/HeroSplitWords";
+import { getFaqsBySectionStatic } from "@/services";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
-import BackToTop from "@/components/layout/BackToTop";
 import { ChevronRight } from "lucide-react";
+
+const AboutImageTextRevealSection = dynamic(
+  () => import("@/components/about/AboutImageTextRevealSection")
+);
+const AboutBentoGridSection = dynamic(
+  () => import("@/components/about/AboutBentoGridSection")
+);
+const AboutVisionMissionParallax = dynamic(
+  () => import("@/components/about/AboutVisionMissionParallax")
+);
+const AboutAcademicCouncilSection = dynamic(
+  () => import("@/components/about/AboutAcademicCouncilSection")
+);
+const FAQs = dynamic(() => import("@/components/ui/text-reveal-faqs"));
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
-
-const SplitText = ({ text }: { text: string }) => {
-  return (
-    <span className="inline-block overflow-hidden pb-1">
-      {text.split(" ").map((word, index) => (
-        <span
-          key={index}
-          className="anim-word inline-block mr-[0.25em] translate-y-full opacity-0"
-        >
-          {word}
-        </span>
-      ))}
-    </span>
-  );
-};
 
 export default function AboutUsPage() {
   const heroRef = useRef<HTMLDivElement>(null);
@@ -128,7 +123,7 @@ export default function AboutUsPage() {
               ref={headingRef}
               className="font-display font-medium text-[26px] leading-[27px] sm:text-[48px] sm:leading-[45px] tracking-tight text-white text-left mb-6"
             >
-              <SplitText text="Shaping Future Leaders in" />
+              <HeroSplitWords text="Shaping Future Leaders in" />
               <br className="hidden sm:inline" />
               <span
                 className="font-medium inline-block pb-1 italic font-serif fade-up-scroll pr-3 opacity-0"
@@ -167,15 +162,13 @@ export default function AboutUsPage() {
 
       {/* FREQUENTLY ASKED QUESTIONS (FAQS) SECTION */}
       <FAQs
-        items={ABOUT_US_FAQS}
+        items={getFaqsBySectionStatic("about")}
         subtitle="Everything you need to know about Future Varsity - IMSR's legacy, academic excellence, and campus infrastructure."
       />
 
       {/* FOOTER */}
       <Footer />
 
-      {/* BACK TO TOP */}
-      <BackToTop />
     </div>
   );
 }

@@ -791,7 +791,7 @@ function InfinitePerspectiveSliderComp({
   return (
     <div
       ref={containerRef}
-      className="relative h-[390px] sm:h-[420px] md:h-[450px] w-full overflow-hidden bg-zinc-950 text-white"
+      className="relative h-[390px] sm:h-[420px] md:h-[450px] w-full overflow-hidden bg-transparent text-white"
       onMouseEnter={() => {
         isHoveredRef.current = true;
       }}
@@ -841,9 +841,9 @@ function InfinitePerspectiveSliderComp({
                     ref={(element) => {
                       titleRefs.current[index] = element;
                     }}
-                    className="text-[20px] capitalize leading-snug tracking-normal text-white opacity-100 font-normal"
+                    className="text-[18px] capitalize leading-snug tracking-normal text-white opacity-100 font-normal"
                     style={{
-                      fontSize: "20px",
+                      fontSize: "18px",
                       textTransform: "capitalize",
                       fontWeight: 400,
                       letterSpacing: "0px",
@@ -941,7 +941,7 @@ export interface InfinitePerspectiveSliderProps {
 
 export default function InfinitePerspectiveSlider(props: InfinitePerspectiveSliderProps) {
   return (
-    <div className="flex w-full flex-col justify-center bg-zinc-950 text-white">
+    <div className="flex w-full flex-col justify-center bg-transparent text-white">
       <InfinitePerspectiveSliderComp {...props} />
     </div>
   );

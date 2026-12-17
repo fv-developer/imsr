@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef } from "react";
+import Link from "next/link";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -12,6 +13,7 @@ if (typeof window !== "undefined") {
 
 interface CampusCard {
   id: number;
+  slug: string;
   image: string;
   name: string;
   location: string;
@@ -20,24 +22,28 @@ interface CampusCard {
 const CAMPUS_DATA: CampusCard[] = [
   {
     id: 1,
+    slug: "malad-west",
     image: "https://admission.futurevarsity.org/wp-content/uploads/2026/03/Copy-of-DSC_0894.jpg",
     name: "MKES",
     location: "Malad West",
   },
   {
     id: 2,
+    slug: "kandivali-east",
     image: "/images/campus_explore.jpg",
     name: "TIMSR Thakur Institute of Management Studies & Research",
     location: "Kandivali East",
   },
   {
     id: 3,
+    slug: "ghatkopar-east",
     image: "/images/imsr_campus_building.jpg",
     name: "RAV Laxmichand Golwala College",
     location: "Ghatkopar East",
   },
   {
     id: 4,
+    slug: "bhandup-east",
     image: "https://admission.futurevarsity.org/wp-content/uploads/2026/03/Copy-of-IMG20240108165343.jpg",
     name: "RADAV Ramanand Arya D. A. V. College",
     location: "Bhandup East",
@@ -145,9 +151,10 @@ export default function ExploreCampusHorizontal() {
           style={{ touchAction: "pan-x", WebkitOverflowScrolling: "touch" }}
         >
           {CAMPUS_DATA.map((campus) => (
-            <div 
+            <Link
               key={`mob-${campus.id}`}
-              className="relative w-[260px] xs:w-[280px] h-[280px] rounded-[18px] overflow-hidden shadow-lg border border-zinc-200/40 group flex-none"
+              href={`/campus-tour/${campus.slug}`}
+              className="relative w-[260px] xs:w-[280px] h-[280px] rounded-[18px] overflow-hidden shadow-lg border border-zinc-200/40 group flex-none block"
             >
               {/* Image */}
               <img 
@@ -182,7 +189,7 @@ export default function ExploreCampusHorizontal() {
                   </svg>
                 </div>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
 
@@ -246,9 +253,10 @@ export default function ExploreCampusHorizontal() {
             className="relative flex items-center gap-6 md:gap-8 px-[12vw] pl-[46vw] w-max h-full z-10 translate-y-[8vh] will-change-transform"
           >
             {CAMPUS_DATA.map((campus) => (
-              <div 
+              <Link
                 key={campus.id}
-                className="relative w-[340px] sm:w-[420px] md:w-[600px] h-[400px] rounded-[24px] overflow-hidden shadow-lg border border-zinc-200/40 group flex-none"
+                href={`/campus-tour/${campus.slug}`}
+                className="relative w-[340px] sm:w-[420px] md:w-[600px] h-[400px] rounded-[24px] overflow-hidden shadow-lg border border-zinc-200/40 group flex-none block"
               >
                 <img 
                   src={campus.image} 
@@ -280,7 +288,7 @@ export default function ExploreCampusHorizontal() {
                     </svg>
                   </div>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </div>

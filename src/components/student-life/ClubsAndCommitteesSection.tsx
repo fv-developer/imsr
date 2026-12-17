@@ -218,6 +218,7 @@ function ClubsVideoItem({
       <video
         ref={videoRef}
         src={src}
+        preload="metadata"
         autoPlay
         loop
         muted

@@ -18,6 +18,7 @@ export interface WorkshopsSectionProps {
   description?: string;
   items?: WorkshopItem[];
   className?: string;
+  style?: React.CSSProperties;
 }
 
 const DEFAULT_WORKSHOPS_DATA: WorkshopItem[] = [
@@ -66,9 +67,14 @@ export default function WorkshopsSection({
   description = "Explore the state-of-the-art infrastructure, modern lecture theatres, innovation labs, central libraries, and vibrant collaborative spaces across IMSR campuses.",
   items = DEFAULT_WORKSHOPS_DATA,
   className = "",
+  style,
 }: WorkshopsSectionProps) {
   return (
-    <section id={id} className={`bg-zinc-950 text-white py-[100px] relative overflow-hidden border-t border-zinc-900 ${className}`}>
+    <section
+      id={id}
+      style={style}
+      className={`bg-zinc-950 text-white py-[100px] relative overflow-hidden border-t border-zinc-900 ${className}`}
+    >
       {/* GLOW BACKGROUND EFFECT */}
       <div 
         className="pointer-events-none absolute top-1/4 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[400px] opacity-15"

@@ -89,7 +89,7 @@ export default function AboutBentoGridSection() {
             {/* Top Row: Campus Tour Video */}
             <div className="bento-card relative w-full h-[260px] sm:h-[300px] rounded-[28px] overflow-hidden group shadow-sm border border-zinc-100 bg-black">
               <video
-                src="/images/campus-video.mp4"
+                src="/images/campus-video.mp4" poster="/images/campus_explore.jpg" preload="metadata"
                 autoPlay
                 loop
                 muted

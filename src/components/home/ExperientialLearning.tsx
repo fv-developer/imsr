@@ -50,7 +50,7 @@ const cardsData = [
     title: "Karate Workshop",
     speaker: "",
     category: "Workshop",
-    description: "An interactive hands-on Karate workshop focused on discipline, fitness, focus, and practical self-defense techniques. (Dummy content — to be updated later.)",
+    description: "An interactive hands-on Karate workshop focused on discipline, fitness, focus, and practical self-defense techniques. (Dummy content - to be updated later.)",
     image: "/images/experiential-learning/workshop/Karata.webp"
   },
 

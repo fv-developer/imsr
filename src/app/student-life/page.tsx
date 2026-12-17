@@ -1,23 +1,30 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
-import BackToTop from "@/components/layout/BackToTop";
 import MaskedHeading from "@/components/ui/MaskedHeading";
+import HeroSplitWords from "@/components/ui/HeroSplitWords";
 import { ZoomParallax } from "@/components/ui/zoom-parallax";
-import ClassroomSessions from "@/components/student-life/ClassroomSessions";
-import ClubsAndCommitteesSection from "@/components/student-life/ClubsAndCommitteesSection";
-import RecentActivitiesSection from "@/components/student-life/RecentActivitiesSection";
-import WorkshopsSection from "@/components/student-life/WorkshopsSection";
 import StudentLifeStats from "@/components/student-life/StudentLifeStats";
-import FAQs from "@/components/ui/text-reveal-faqs";
 import { STUDENT_LIFE_FAQS, CAMPUS_LIFE_FAQS, EXPERIENTIAL_LEARNING_FAQS } from "@/data/faqsData";
 import { ChevronRight } from "lucide-react";
+
+const ClassroomSessions = dynamic(
+  () => import("@/components/student-life/ClassroomSessions")
+);
+const ClubsAndCommitteesSection = dynamic(
+  () => import("@/components/student-life/ClubsAndCommitteesSection")
+);
+const RecentActivitiesSection = dynamic(
+  () => import("@/components/student-life/RecentActivitiesSection")
+);
+const FAQs = dynamic(() => import("@/components/ui/text-reveal-faqs"));
 
 const PARALLAX_IMAGES = [
   {
@@ -53,21 +60,6 @@ const PARALLAX_IMAGES = [
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
-
-const SplitText = ({ text }: { text: string }) => {
-  return (
-    <span className="inline-block overflow-hidden pb-1">
-      {text.split(" ").map((word, index) => (
-        <span
-          key={index}
-          className="anim-word inline-block mr-[0.25em] translate-y-full opacity-0"
-        >
-          {word}
-        </span>
-      ))}
-    </span>
-  );
-};
 
 export default function StudentLifePage() {
   const containerRef = useRef<HTMLElement>(null);
@@ -169,7 +161,7 @@ export default function StudentLifePage() {
               ref={headingRef}
               className="font-display font-medium text-[26px] leading-[27px] sm:text-[48px] sm:leading-[45px] tracking-tight text-white text-left mb-6"
             >
-              <SplitText text="Vibrant Campus Life &" />
+              <HeroSplitWords text="Vibrant Campus Life &" />
               <br className="hidden sm:inline" />
               <span
                 className="font-medium inline-block pb-1 italic font-serif fade-up-scroll pr-3 opacity-0"
@@ -243,9 +235,6 @@ export default function StudentLifePage() {
       {/* CLASSROOM SESSIONS SECTION */}
       <ClassroomSessions />
 
-      {/* CAMPUS TOUR SECTION */}
-      <WorkshopsSection />
-
       {/* FREQUENTLY ASKED QUESTIONS SECTION */}
       <FAQs
         categories={[
@@ -259,8 +248,6 @@ export default function StudentLifePage() {
       {/* FOOTER */}
       <Footer />
 
-      {/* BACK TO TOP */}
-      <BackToTop />
     </div>
   );
 }

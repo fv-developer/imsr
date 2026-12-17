@@ -152,7 +152,7 @@ const SEARCH_DATABASE = [
   {
     title: "Contact Us & Campus Address",
     category: "Contact",
-    href: "/#contact",
+    href: "/contact-us",
     keywords: "contact address email phone number map location Malad Mumbai enquiry",
     icon: Building2,
   },

@@ -19,7 +19,6 @@ import {
 } from "lucide-react";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
-import BackToTop from "@/components/layout/BackToTop";
 import { ARTICLES_DATA } from "@/data/articlesData";
 
 export default function ArticleDetailClient({ slug }: { slug: string }) {
@@ -382,7 +381,6 @@ export default function ArticleDetailClient({ slug }: { slug: string }) {
       <Footer />
 
       {/* BACK TO TOP BUTTON */}
-      <BackToTop />
     </div>
   );
 }

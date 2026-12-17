@@ -8,7 +8,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ChevronRight } from "lucide-react";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
-import BackToTop from "@/components/layout/BackToTop";
 import FacultyScholarsReferenceSection from "@/components/faculty/FacultyScholarsReferenceSection";
 import AboutAcademicCouncilSection from "@/components/about/AboutAcademicCouncilSection";
 import FAQs from "@/components/ui/text-reveal-faqs";
@@ -166,7 +165,6 @@ export default function FacultyPage() {
       <Footer />
 
       {/* BACK TO TOP BUTTON */}
-      <BackToTop />
     </div>
   );
 }

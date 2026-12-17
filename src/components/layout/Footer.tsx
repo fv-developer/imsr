@@ -13,10 +13,13 @@ export default function Footer() {
         
         {/* MALAD CAMPUS */}
         <div className="flex flex-col">
-          <h4 className="font-display font-semibold text-[15px] tracking-wider text-white uppercase mb-5 flex items-center gap-2">
+          <Link
+            href="/campus-tour/malad-west"
+            className="font-display font-semibold text-[15px] tracking-wider text-white hover:text-[#00bcda] transition-colors uppercase mb-5 flex items-center gap-2"
+          >
             <MapPin className="w-4.5 h-4.5 text-[#00bcda]" />
             Malad
-          </h4>
+          </Link>
           <ul className="flex flex-col gap-3 text-[15px] font-light leading-relaxed text-zinc-300">
             <li className="flex items-start gap-3">
               <Building2 className="w-4.5 h-4.5 text-[#00bcda] mt-1 flex-shrink-0" />
@@ -37,10 +40,13 @@ export default function Footer() {
 
         {/* KANDIVALI EAST CAMPUS */}
         <div className="flex flex-col">
-          <h4 className="font-display font-semibold text-[15px] tracking-wider text-white uppercase mb-5 flex items-center gap-2">
+          <Link
+            href="/campus-tour/kandivali-east"
+            className="font-display font-semibold text-[15px] tracking-wider text-white hover:text-[#00bcda] transition-colors uppercase mb-5 flex items-center gap-2"
+          >
             <MapPin className="w-4.5 h-4.5 text-[#00bcda]" />
             Kandivali East
-          </h4>
+          </Link>
           <ul className="flex flex-col gap-3 text-[15px] font-light leading-relaxed text-zinc-300">
             <li className="flex items-start gap-3">
               <Building2 className="w-4.5 h-4.5 text-[#00bcda] mt-1 flex-shrink-0" />
@@ -61,10 +67,13 @@ export default function Footer() {
 
         {/* BHANDUP CAMPUS */}
         <div className="flex flex-col">
-          <h4 className="font-display font-semibold text-[15px] tracking-wider text-white uppercase mb-5 flex items-center gap-2">
+          <Link
+            href="/campus-tour/bhandup-east"
+            className="font-display font-semibold text-[15px] tracking-wider text-white hover:text-[#00bcda] transition-colors uppercase mb-5 flex items-center gap-2"
+          >
             <MapPin className="w-4.5 h-4.5 text-[#00bcda]" />
             Bhandup
-          </h4>
+          </Link>
           <ul className="flex flex-col gap-3 text-[15px] font-light leading-relaxed text-zinc-300">
             <li className="flex items-start gap-3">
               <Building2 className="w-4.5 h-4.5 text-[#00bcda] mt-1 flex-shrink-0" />
@@ -85,10 +94,13 @@ export default function Footer() {
 
         {/* GHATKOPAR CAMPUS */}
         <div className="flex flex-col">
-          <h4 className="font-display font-semibold text-[15px] tracking-wider text-white uppercase mb-5 flex items-center gap-2">
+          <Link
+            href="/campus-tour/ghatkopar-east"
+            className="font-display font-semibold text-[15px] tracking-wider text-white hover:text-[#00bcda] transition-colors uppercase mb-5 flex items-center gap-2"
+          >
             <MapPin className="w-4.5 h-4.5 text-[#00bcda]" />
             Ghatkopar
-          </h4>
+          </Link>
           <ul className="flex flex-col gap-3 text-[15px] font-light leading-relaxed text-zinc-300">
             <li className="flex items-start gap-3">
               <Building2 className="w-4.5 h-4.5 text-[#00bcda] mt-1 flex-shrink-0" />
@@ -135,6 +147,9 @@ export default function Footer() {
             </li>
             <li>
               <Link href="/scholarships" className="hover:text-[#00bcda] transition-colors">Scholarships</Link>
+            </li>
+            <li>
+              <Link href="/contact-us" className="hover:text-[#00bcda] transition-colors">Contact Us</Link>
             </li>
           </ul>
 

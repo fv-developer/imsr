@@ -78,63 +78,63 @@ const COUNCIL_DATA: Record<TabCategory, CouncilMember[]> = {
     {
       id: "fac1",
       name: "Dr. Leena Jagawat",
-      role: "Faculty — Management Studies",
+      role: "Faculty - Management Studies",
       credentials: "IMSR Faculty | Academic Mentor & Subject Matter Expert",
       image: "/images/faculty/DR-Leena-Jagawat.webp",
     },
     {
       id: "fac2",
       name: "Dr. Tarveen Kaur",
-      role: "Faculty — Management Studies",
+      role: "Faculty - Management Studies",
       credentials: "IMSR Faculty | Academic Mentor & Subject Matter Expert",
       image: "/images/faculty/DR-Tarveen-Kaur.png",
     },
     {
       id: "fac3",
       name: "Amrita Bhatheja",
-      role: "Faculty — Business & Communication",
+      role: "Faculty - Business & Communication",
       credentials: "IMSR Faculty | Academic Mentor & Subject Matter Expert",
       image: "/images/faculty/Amrita-Bhatheja.webp",
     },
     {
       id: "fac4",
       name: "Bhavik Upadhyay",
-      role: "Faculty — Finance & Strategy",
+      role: "Faculty - Finance & Strategy",
       credentials: "IMSR Faculty | Academic Mentor & Subject Matter Expert",
       image: "/images/faculty/Bhavik-Upadhyay.webp",
     },
     {
       id: "fac5",
       name: "Kashvi Desai",
-      role: "Faculty — Marketing & Branding",
+      role: "Faculty - Marketing & Branding",
       credentials: "IMSR Faculty | Academic Mentor & Subject Matter Expert",
       image: "/images/faculty/Kashvi-Desai.webp",
     },
     {
       id: "fac6",
       name: "Kushal Shah",
-      role: "Faculty — Operations & Analytics",
+      role: "Faculty - Operations & Analytics",
       credentials: "IMSR Faculty | Academic Mentor & Subject Matter Expert",
       image: "/images/faculty/Kushal-Shah.png",
     },
     {
       id: "fac7",
       name: "Mamta Kesarkar",
-      role: "Faculty — Human Resources",
+      role: "Faculty - Human Resources",
       credentials: "IMSR Faculty | Academic Mentor & Subject Matter Expert",
       image: "/images/faculty/Mamta-Kesarkar.png",
     },
     {
       id: "fac8",
       name: "Reshma Hari",
-      role: "Faculty — Organizational Studies",
+      role: "Faculty - Organizational Studies",
       credentials: "IMSR Faculty | Academic Mentor & Subject Matter Expert",
       image: "/images/faculty/Reshma-Hari.webp",
     },
     {
       id: "fac9",
       name: "Sunila Deodhar",
-      role: "Faculty — Economics & Policy",
+      role: "Faculty - Economics & Policy",
       credentials: "IMSR Faculty | Academic Mentor & Subject Matter Expert",
       image: "/images/faculty/Sunila-Deodhar.png",
     },
@@ -330,8 +330,14 @@ export default function AboutAcademicCouncilSection() {
                   key={member.id}
                   className="flex-none w-[220px] sm:w-[240px] lg:w-[calc((100%-80px)/5)] snap-start group cursor-pointer"
                 >
-                  {/* Image Box with soft mint/teal background tint & bottom name overlay */}
-                  <div className="relative w-full aspect-[3/4] rounded-[12px] overflow-hidden bg-gradient-to-b from-[#e6f4f1] to-[#d8ede8] border border-zinc-100 shadow-sm">
+                  {/* Image Box with IMSR cyan-to-teal gradient & bottom name overlay */}
+                  <div
+                    className="relative w-full aspect-[3/4] rounded-[12px] overflow-hidden border border-zinc-100 shadow-sm"
+                    style={{
+                      background:
+                        "linear-gradient(123deg, rgb(19 180 206) 0%, rgb(24 165 147) 100%)",
+                    }}
+                  >
                     <Image
                       src={member.image}
                       alt={member.name}

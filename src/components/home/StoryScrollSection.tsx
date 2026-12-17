@@ -44,7 +44,7 @@ export default function StoryScrollSection() {
           <div>
             <hr className="my-[2vw] border-none border-t border-white/20 opacity-100" />
             <p className="max-w-[50ch] text-[clamp(1rem,2vw,1.8rem)] font-light leading-relaxed font-sans">
-              We believe every student deserves a launchpad that puts career growth and real-world skills first. No limits, no compromises — just pure excellence.
+              We believe every student deserves a launchpad that puts career growth and real-world skills first. No limits, no compromises - just pure excellence.
             </p>
           </div>
         </div>
@@ -52,7 +52,7 @@ export default function StoryScrollSection() {
 
       {/* SECTION 2: THE MISSION */}
       <FlowSection aria-label="The mission" style={{ backgroundColor: '#02629e', color: '#fff' }}>
-        <p className="text-xs font-bold uppercase tracking-[0.2em]">01 — Campus</p>
+        <p className="text-xs font-bold uppercase tracking-[0.2em]">01 - Campus</p>
         <hr className="my-[2vw] border-none border-t border-white/10" />
         <div>
           <h2 className="text-[clamp(3.5rem,10vw,12rem)] font-bold leading-[0.85] uppercase tracking-tight font-display">
@@ -115,13 +115,13 @@ export default function StoryScrollSection() {
         
         <hr className="my-[2vw] border-none border-t border-white/10" />
         <p className="mt-auto ml-auto max-w-[50ch] text-right text-[clamp(1rem,1.8vw,1.6rem)] font-light leading-relaxed text-zinc-400 font-sans">
-          Every program we build starts with one question — does this elevate the student?
+          Every program we build starts with one question - does this elevate the student?
         </p>
       </FlowSection>
 
       {/* SECTION 3: HOW IT WORKS */}
       <FlowSection aria-label="How it works" style={{ backgroundColor: '#F5F0E8', color: '#000' }}>
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-zinc-600">03 — How it works</p>
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-zinc-600">03 - How it works</p>
         <hr className="my-[2vw] border-none border-t border-black/10" />
         <div>
           <h2 className="text-[clamp(3.5rem,10vw,12rem)] font-bold leading-[0.85] uppercase tracking-tight font-display">
@@ -140,19 +140,19 @@ export default function StoryScrollSection() {
         
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 py-6 font-sans">
           <div>
-            <p className="mb-2 text-sm font-bold uppercase tracking-wider text-zinc-600">01 — Foundation</p>
+            <p className="mb-2 text-sm font-bold uppercase tracking-wider text-zinc-600">01 - Foundation</p>
             <p className="text-[clamp(0.85rem,1.1vw,1rem)] leading-relaxed text-zinc-700">
               Build solid core business principles, quantitative skills, and leadership foundations.
             </p>
           </div>
           <div>
-            <p className="mb-2 text-sm font-bold uppercase tracking-wider text-zinc-600">02 — Immersion</p>
+            <p className="mb-2 text-sm font-bold uppercase tracking-wider text-zinc-600">02 - Immersion</p>
             <p className="text-[clamp(0.85rem,1.1vw,1rem)] leading-relaxed text-zinc-700">
               Apply knowledge via summer internships, corporate simulations, and consulting sprints.
             </p>
           </div>
           <div>
-            <p className="mb-2 text-sm font-bold uppercase tracking-wider text-zinc-600">03 — Transition</p>
+            <p className="mb-2 text-sm font-bold uppercase tracking-wider text-zinc-600">03 - Transition</p>
             <p className="text-[clamp(0.85rem,1.1vw,1rem)] leading-relaxed text-zinc-700">
               Secure high-value management roles through targeted corporate recruitment drives.
             </p>
@@ -163,19 +163,19 @@ export default function StoryScrollSection() {
         
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 py-6 font-sans">
           <div>
-            <p className="mb-2 text-sm font-bold uppercase tracking-wider text-zinc-600">04 — Majors</p>
+            <p className="mb-2 text-sm font-bold uppercase tracking-wider text-zinc-600">04 - Majors</p>
             <p className="text-[clamp(0.85rem,1.1vw,1rem)] leading-relaxed text-zinc-700">
               Deep dive into specialized tracks: Finance, Digital Marketing, HR, Operations, and Business Analytics.
             </p>
           </div>
           <div>
-            <p className="mb-2 text-sm font-bold uppercase tracking-wider text-zinc-600">05 — Incubation</p>
+            <p className="mb-2 text-sm font-bold uppercase tracking-wider text-zinc-600">05 - Incubation</p>
             <p className="text-[clamp(0.85rem,1.1vw,1rem)] leading-relaxed text-zinc-700">
               Bring business plans to life with access to dedicated co-working space, mentoring, and legal support.
             </p>
           </div>
           <div>
-            <p className="mb-2 text-sm font-bold uppercase tracking-wider text-zinc-600">06 — Evolution</p>
+            <p className="mb-2 text-sm font-bold uppercase tracking-wider text-zinc-600">06 - Evolution</p>
             <p className="text-[clamp(0.85rem,1.1vw,1rem)] leading-relaxed text-zinc-700">
               Your career path shifts. Access executive education alumni bootcamps to continuously upskill.
             </p>
@@ -185,7 +185,7 @@ export default function StoryScrollSection() {
 
       {/* SECTION 4: THE VISION & IMPACT */}
       <FlowSection aria-label="The vision" style={{ backgroundColor: 'rgb(0 188 218)', color: '#fff' }}>
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/70">04 — The impact</p>
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/70">04 - The impact</p>
         <hr className="my-[2vw] border-none border-t border-white/20" />
         <div>
           <h2 className="text-[clamp(3.5rem,10vw,12rem)] font-bold leading-[0.85] uppercase tracking-tight font-display">
@@ -225,7 +225,7 @@ export default function StoryScrollSection() {
         
         <hr className="my-[2vw] border-none border-t border-white/20" />
         <p className="max-w-[50ch] text-[clamp(1rem,1.8vw,1.6rem)] font-light leading-relaxed text-zinc-300 font-sans mb-8">
-          Rote learning won&apos;t prepare you for today&apos;s dynamic boardrooms. We are here to change that — permanently.
+          Rote learning won&apos;t prepare you for today&apos;s dynamic boardrooms. We are here to change that - permanently.
         </p>
         <hr className="my-[2vw] border-none border-t border-white/20" />
         

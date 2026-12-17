@@ -1,18 +1,19 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Search, X } from "lucide-react";
+import { Search, X, ArrowRight } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 import SearchDrawer from "./SearchDrawer";
 
 const TOP_NAV_LINKS = [
   { name: "Scholarships", href: "/scholarships" },
   { name: "Industry Placement", href: "/industry-placement" },
-  { name: "Campus Tour", href: "/#campus-tour" },
+  { name: "Campus Tour", href: "/campus-tour" },
   { name: "News & Blog", href: "/news-blog" },
   { name: "Events", href: "/events" },
-  { name: "Contact Us", href: "/#contact" },
+  { name: "Contact Us", href: "/contact-us" },
 ];
 
 const MAIN_NAV_LINKS = [
@@ -64,6 +65,29 @@ export default function Header({ activeNav }: HeaderProps) {
   const [searchQuery, setSearchQuery] = useState("");
 
   const [mobileProgramsOpen, setMobileProgramsOpen] = useState(false);
+  const megaMenuContentRef = useRef<HTMLDivElement>(null);
+  const [megaMenuHeight, setMegaMenuHeight] = useState<number | "auto">("auto");
+
+  useEffect(() => {
+    const el = megaMenuContentRef.current;
+    if (!el) return;
+
+    const updateHeight = () => {
+      const nextHeight = el.getBoundingClientRect().height;
+      if (nextHeight > 0) {
+        setMegaMenuHeight(nextHeight);
+      }
+    };
+
+    updateHeight();
+
+    const observer = new ResizeObserver(() => {
+      updateHeight();
+    });
+    observer.observe(el);
+
+    return () => observer.disconnect();
+  }, [activeMegaCategory, isMegaMenuOpen]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -102,7 +126,7 @@ export default function Header({ activeNav }: HeaderProps) {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
+        className={`fixed top-0 left-0 w-full z-50 transform-gpu transition-all duration-300 ${
           isScrolled
             ? "bg-white backdrop-blur-md shadow-none lg:shadow-md border-b border-zinc-200 py-3"
             : "bg-gradient-to-b from-black/85 via-black/40 to-transparent py-5"
@@ -225,7 +249,7 @@ export default function Header({ activeNav }: HeaderProps) {
 
             {/* DYNAMIC MEGA MENU DROPDOWN (DESKTOP) */}
             <div
-              className={`absolute top-full left-0 right-0 max-w-[1100px] mx-auto bg-white text-zinc-900 border border-zinc-200/80 rounded-2xl shadow-2xl transition-all duration-355 ease-in-out z-50 ${
+              className={`absolute top-full left-0 right-0 max-w-[1100px] mx-auto bg-white text-zinc-900 border border-zinc-200/80 rounded-2xl shadow-2xl overflow-hidden transition-all duration-300 ease-out z-50 ${
                 isMegaMenuOpen
                   ? "opacity-100 translate-y-2 pointer-events-auto visible"
                   : "opacity-0 -translate-y-4 pointer-events-none invisible"
@@ -233,66 +257,102 @@ export default function Header({ activeNav }: HeaderProps) {
               onMouseEnter={() => setIsMegaMenuOpen(true)}
               onMouseLeave={() => setIsMegaMenuOpen(false)}
             >
-              <div className="py-12 px-12 grid grid-cols-12 gap-0 items-start">
-                <div className="col-span-4 flex flex-col items-start pr-8">
-                  <span className="font-kanit font-medium text-[16px] capitalize mb-[20px] text-[#222] tracking-normal">
-                    Category
-                  </span>
-                  <div className="flex flex-col gap-0 w-full">
-                    {Object.keys(MEGA_MENU_DATA).map((category, idx) => {
-                      const isActive = activeMegaCategory === category;
-                      return (
-                        <button
-                          key={idx}
-                          onMouseEnter={() => setActiveMegaCategory(category)}
-                          className={`font-kanit text-[17px] text-left transition-all duration-200 flex items-center gap-4 w-full pr-4 py-1 outline-none select-none ${
-                            isActive
-                              ? "text-zinc-950 font-medium pl-2 translate-x-1"
-                              : "text-zinc-400 hover:text-zinc-800 font-light"
-                          }`}
-                        >
-                          <span>{category}</span>
-                          {isActive && (
-                            <span className="text-zinc-950 text-lg font-sans font-light transition-transform duration-200">
-                              &rarr;
+              <motion.div
+                animate={{ height: megaMenuHeight }}
+                transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+                className="overflow-hidden"
+              >
+                <div
+                  ref={megaMenuContentRef}
+                  className="py-12 px-12 grid grid-cols-12 gap-0 items-start"
+                >
+                  <div className="col-span-4 flex flex-col items-start pr-8">
+                    <span className="font-kanit font-medium text-[16px] capitalize mb-[20px] text-[#222] tracking-normal">
+                      Category
+                    </span>
+                    <div className="flex flex-col gap-1 w-full">
+                      {Object.keys(MEGA_MENU_DATA).map((category) => {
+                        const isActive = activeMegaCategory === category;
+                        return (
+                          <button
+                            key={category}
+                            type="button"
+                            onMouseEnter={() => setActiveMegaCategory(category)}
+                            onFocus={() => setActiveMegaCategory(category)}
+                            className={`group font-kanit text-[17px] text-left transition-all duration-300 ease-out flex items-center gap-3 w-full pr-4 py-1.5 rounded-lg outline-none select-none cursor-pointer ${
+                              isActive
+                                ? "text-zinc-950 font-medium translate-x-2"
+                                : "text-zinc-400 hover:text-zinc-800 hover:translate-x-1 font-light"
+                            }`}
+                          >
+                            <span className="transition-colors duration-300">
+                              {category}
                             </span>
-                          )}
-                        </button>
-                      );
-                    })}
+                            <ArrowRight
+                              className={`w-4 h-4 text-[#00629f] transition-all duration-300 ease-out ${
+                                isActive
+                                  ? "opacity-100 translate-x-0"
+                                  : "opacity-0 -translate-x-2 group-hover:opacity-40 group-hover:-translate-x-1"
+                              }`}
+                              strokeWidth={2}
+                              aria-hidden="true"
+                            />
+                          </button>
+                        );
+                      })}
+                    </div>
                   </div>
-                </div>
 
-                <div className="col-span-4 flex flex-col items-start px-8 border-l border-zinc-200">
-                  <span className="font-kanit font-medium text-[16px] capitalize mb-[20px] text-[#222] tracking-normal">
-                    Programs
-                  </span>
-                  <div className="flex flex-col gap-3 w-full">
-                    {MEGA_MENU_DATA[activeMegaCategory]?.map((prog, idx) => (
-                      <Link key={idx} href={prog.href} className="w-full flex" onClick={() => setIsMegaMenuOpen(false)}>
-                        <span className="program-underline-effect font-kanit font-normal text-[14px] text-zinc-600 hover:text-brand-primary transition-all duration-200 cursor-pointer select-none">
-                          {prog.title}
-                        </span>
-                      </Link>
-                    ))}
+                  <div className="col-span-4 flex flex-col items-start px-8 border-l border-zinc-200 min-h-[172px]">
+                    <span className="font-kanit font-medium text-[16px] capitalize mb-[20px] text-[#222] tracking-normal">
+                      Programs
+                    </span>
+                    <AnimatePresence mode="wait" initial={false}>
+                      <motion.div
+                        key={activeMegaCategory}
+                        initial={{ opacity: 0, y: 6 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -4 }}
+                        transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                        className="flex flex-col gap-3 w-full"
+                      >
+                        {MEGA_MENU_DATA[activeMegaCategory]?.map((prog) => (
+                          <Link
+                            key={prog.href}
+                            href={prog.href}
+                            className="w-full flex"
+                            onClick={() => setIsMegaMenuOpen(false)}
+                          >
+                            <span className="program-underline-effect font-kanit font-normal text-[14px] text-zinc-600 hover:text-brand-primary transition-all duration-200 cursor-pointer select-none">
+                              {prog.title}
+                            </span>
+                          </Link>
+                        ))}
+                      </motion.div>
+                    </AnimatePresence>
                   </div>
-                </div>
 
-                <div className="col-span-4 flex flex-col items-start pl-8 border-l border-zinc-200">
-                  <span className="font-kanit font-medium text-[16px] capitalize mb-[20px] text-[#222] tracking-normal">
-                    Programme Overview
-                  </span>
-                  <div className="flex flex-col gap-3 w-full">
-                    {MEGA_MENU_OVERVIEW_LIST.map((item, idx) => (
-                      <Link key={idx} href={item.href} className="w-full flex" onClick={() => setIsMegaMenuOpen(false)}>
-                        <span className="program-underline-effect font-kanit font-normal text-[14px] text-zinc-600 hover:text-brand-primary transition-all duration-200 cursor-pointer select-none">
-                          {item.title}
-                        </span>
-                      </Link>
-                    ))}
+                  <div className="col-span-4 flex flex-col items-start pl-8 border-l border-zinc-200">
+                    <span className="font-kanit font-medium text-[16px] capitalize mb-[20px] text-[#222] tracking-normal">
+                      Programme Overview
+                    </span>
+                    <div className="flex flex-col gap-3 w-full">
+                      {MEGA_MENU_OVERVIEW_LIST.map((item) => (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          className="w-full flex"
+                          onClick={() => setIsMegaMenuOpen(false)}
+                        >
+                          <span className="program-underline-effect font-kanit font-normal text-[14px] text-zinc-600 hover:text-brand-primary transition-all duration-200 cursor-pointer select-none">
+                            {item.title}
+                          </span>
+                        </Link>
+                      ))}
+                    </div>
                   </div>
                 </div>
-              </div>
+              </motion.div>
             </div>
           </div>
         </div>
@@ -465,9 +525,13 @@ export default function Header({ activeNav }: HeaderProps) {
 
             {/* Campus Tour */}
             <Link
-              href="/#campus-tour"
+              href="/campus-tour"
               onClick={() => setMobileMenuOpen(false)}
-              className="block py-3 px-3.5 rounded-xl text-[17px] font-kanit font-normal text-zinc-800 hover:bg-zinc-50 hover:text-brand-primary transition-colors"
+              className={`block py-3 px-3.5 rounded-xl text-[17px] font-kanit font-normal transition-colors ${
+                activeNav === "Campus Tour"
+                  ? "bg-brand-secondary/10 text-brand-secondary font-medium"
+                  : "text-zinc-800 hover:bg-zinc-50 hover:text-brand-primary"
+              }`}
             >
               Campus Tour
             </Link>
@@ -500,7 +564,7 @@ export default function Header({ activeNav }: HeaderProps) {
 
             {/* Contact Us */}
             <Link
-              href="/#contact"
+              href="/contact-us"
               onClick={() => setMobileMenuOpen(false)}
               className={`block py-3 px-3.5 rounded-xl text-[17px] font-kanit font-normal transition-colors ${
                 activeNav === "Contact Us"

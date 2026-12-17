@@ -8,7 +8,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ChevronRight, ArrowRight, Clock, User, Calendar, Sparkles } from "lucide-react";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
-import BackToTop from "@/components/layout/BackToTop";
 import { ARTICLES_DATA, Article } from "@/data/articlesData";
 import FAQs from "@/components/ui/text-reveal-faqs";
 import { BLOG_NEWS_EVENTS_FAQS } from "@/data/faqsData";
@@ -420,7 +419,6 @@ export default function NewsArticlesPage() {
       <Footer />
 
       {/* BACK TO TOP BUTTON */}
-      <BackToTop />
     </div>
   );
 }

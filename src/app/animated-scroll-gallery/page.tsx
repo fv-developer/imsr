@@ -3,7 +3,6 @@
 import React from "react";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
-import BackToTop from "@/components/layout/BackToTop";
 import MaskedHeading from "@/components/ui/MaskedHeading";
 import StudentLifeAnimatedGallery from "@/components/student-life/StudentLifeAnimatedGallery";
 
@@ -57,8 +56,6 @@ export default function AnimatedScrollGalleryPage() {
       {/* FOOTER */}
       <Footer />
 
-      {/* BACK TO TOP */}
-      <BackToTop />
     </div>
   );
 }
