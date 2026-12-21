@@ -47,12 +47,23 @@
 
 /* Custom Cursor styles */
 @media (hover: hover) and (pointer: fine) {
-  html, body {
+  html:not(.native-cursor),
+  html:not(.native-cursor) body {
     cursor: none;
   }
 
   a, button, select, input, [role="button"] {
     cursor: pointer;
+  }
+
+  html.native-cursor,
+  html.native-cursor body {
+    cursor: auto;
+  }
+
+  html.native-cursor input,
+  html.native-cursor textarea {
+    cursor: text;
   }
 }
 

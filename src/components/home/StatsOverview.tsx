@@ -369,7 +369,7 @@ export default function StatsOverview() {
 
                 {/* Description */}
                 <p className="relative z-10 mt-6 text-white/90 font-sans font-light text-[18px] leading-relaxed">
-                  Curated for careers in Business, Sports, Tech, Design, Wellness &amp; more.
+                  Curated for careers in Business Management.
                 </p>
               </div>
 

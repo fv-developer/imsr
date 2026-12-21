@@ -12,8 +12,11 @@ if (typeof window !== "undefined") {
 
 export default function SmoothScroll({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const isDedicatedAppRoute = pathname?.startsWith("/ai-assistant");
 
   useEffect(() => {
+    if (isDedicatedAppRoute) return;
+
     // Disable automatic browser scroll restoration to prevent landing at previous scroll offsets
     if (typeof window !== "undefined" && "scrollRestoration" in window.history) {
       window.history.scrollRestoration = "manual";
@@ -48,7 +51,7 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
       (window as any).lenis = undefined;
       lenis.destroy();
     };
-  }, []);
+  }, [isDedicatedAppRoute]);
 
   // Global GSAP ScrollTrigger reveal loop and scroll reset on route changes
   useEffect(() => {

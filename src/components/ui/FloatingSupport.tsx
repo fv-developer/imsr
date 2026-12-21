@@ -1,20 +1,28 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { MessageSquare, X, Send, Bot, PhoneCall, Sparkles, ArrowUp } from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { MessageSquare, ArrowUp } from "lucide-react";
 
 export default function FloatingSupport() {
-  const [isChatOpen, setIsChatOpen] = useState(false);
-  const [message, setMessage] = useState("");
+  const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
 
+  const isDedicatedWorkspace = pathname?.startsWith("/ai-assistant");
+
   useEffect(() => {
+    if (isDedicatedWorkspace) return;
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 200);
     };
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [isDedicatedWorkspace]);
+
+  if (isDedicatedWorkspace) {
+    return null;
+  }
 
   const scrollToTop = () => {
     window.scrollTo({
@@ -23,136 +31,11 @@ export default function FloatingSupport() {
     });
   };
 
-  const handleSendMessage = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!message.trim()) return;
-    // Static UI as requested
-    setMessage("");
-  };
-
   return (
     <>
       {/* ============================================================ */}
-      {/* STATIC SUPPORT CHAT POPUP WINDOW */}
-      {/* ============================================================ */}
-      {isChatOpen && (
-        <div className="fixed bottom-24 right-4 sm:right-6 z-50 w-[340px] sm:w-[380px] max-w-[calc(100vw-32px)] bg-zinc-950/95 backdrop-blur-2xl border border-white/20 rounded-3xl shadow-2xl overflow-hidden font-sans animate-in fade-in slide-in-from-bottom-5 duration-300 text-white">
-          
-          {/* CHAT HEADER */}
-          <div className="bg-gradient-to-r from-[#00629f] to-[#00bcda] p-4 sm:p-5 text-white flex items-center justify-between shadow-md">
-            <div className="flex items-center gap-3">
-              <div className="relative w-10 h-10 rounded-full bg-white/20 border border-white/30 flex items-center justify-center">
-                <Bot className="w-5 h-5 text-white" />
-                <span className="absolute bottom-0 right-0 w-3 h-3 bg-emerald-400 border-2 border-zinc-900 rounded-full" />
-              </div>
-              <div>
-                <h4 className="font-display font-medium text-base text-white leading-tight">
-                  IMSR Support Desk
-                </h4>
-                <p className="text-[11px] text-cyan-100 flex items-center gap-1.5 mt-0.5 font-light">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  Online • Replies instantly
-                </p>
-              </div>
-            </div>
-
-            <button
-              onClick={() => setIsChatOpen(false)}
-              className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors cursor-pointer"
-              aria-label="Close Chat"
-            >
-              <X className="w-4 h-4" />
-            </button>
-          </div>
-
-          {/* CHAT BODY */}
-          <div className="p-4 sm:p-5 max-h-[350px] overflow-y-auto space-y-4 text-xs sm:text-sm">
-            <div className="text-center">
-              <span className="px-2.5 py-1 rounded-full bg-white/10 text-zinc-400 text-[11px] font-mono">
-                Today
-              </span>
-            </div>
-
-            {/* BOT GREETING */}
-            <div className="flex items-start gap-2.5">
-              <div className="w-7 h-7 rounded-full bg-[#00bcda]/20 border border-[#00bcda]/40 flex items-center justify-center shrink-0 mt-0.5">
-                <Bot className="w-3.5 h-3.5 text-[#00bcda]" />
-              </div>
-              <div className="bg-zinc-900 border border-white/10 rounded-2xl rounded-tl-none p-3.5 text-zinc-200 leading-relaxed shadow-sm">
-                <p className="font-medium text-white mb-1 flex items-center gap-1.5">
-                  Welcome to IMSR! <Sparkles className="w-3.5 h-3.5 text-cyan-300 inline" />
-                </p>
-                <p className="text-zinc-300 text-xs sm:text-[13px] font-light">
-                  How can we help you today? Inquire about BBA, B.Com., Digital Media programs, or admissions.
-                </p>
-              </div>
-            </div>
-
-            {/* QUICK STATIC OPTIONS */}
-            <div className="pl-9 space-y-2">
-              <p className="text-[11px] uppercase tracking-wider text-zinc-400 font-medium">
-                Quick Inquiries
-              </p>
-              <div className="flex flex-wrap gap-1.5">
-                {[
-                  "🎓 Admission 2027",
-                  "📚 Fee & Eligibility",
-                  "🏢 Campus Tour",
-                  "💼 Placement Records",
-                ].map((item, idx) => (
-                  <button
-                    key={idx}
-                    type="button"
-                    onClick={() => setMessage(item.slice(2).trim())}
-                    className="px-3 py-1.5 rounded-full bg-white/5 hover:bg-[#00bcda]/20 hover:border-[#00bcda]/50 border border-white/10 text-xs text-zinc-200 transition-all cursor-pointer text-left"
-                  >
-                    {item}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* DIRECT WHATSAPP PROMPT IN CHAT */}
-            <div className="pl-9 pt-1">
-              <a
-                href="https://wa.me/919320556600?text=Hi%20IMSR%2C%20I%20would%20like%20to%20know%20more%20about%20admissions%20and%20programs."
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-[#25D366]/15 hover:bg-[#25D366]/25 border border-[#25D366]/30 text-[#25D366] text-xs font-medium transition-colors"
-              >
-                <PhoneCall className="w-3.5 h-3.5" />
-                <span>Chat live on WhatsApp: +91 9320556600</span>
-              </a>
-            </div>
-          </div>
-
-          {/* CHAT INPUT FORM (STATIC) */}
-          <form
-            onSubmit={handleSendMessage}
-            className="p-3.5 border-t border-white/10 bg-zinc-900/90 flex items-center gap-2"
-          >
-            <input
-              type="text"
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
-              placeholder="Type your message..."
-              className="flex-1 bg-white/5 border border-white/15 focus:border-[#00bcda] focus:outline-none rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white placeholder-zinc-500"
-            />
-            <button
-              type="submit"
-              className="w-9 h-9 rounded-xl bg-gradient-to-r from-[#00629f] to-[#00bcda] text-white flex items-center justify-center hover:opacity-90 active:scale-95 transition-all shadow-md cursor-pointer shrink-0"
-              aria-label="Send message"
-            >
-              <Send className="w-4 h-4" />
-            </button>
-          </form>
-
-        </div>
-      )}
-
-      {/* ============================================================ */}
       {/* FLOATING ACTION BUTTONS STACK (BOTTOM RIGHT) */}
-      {/* ORDER: 1. WHATSAPP  2. CHAT ICON  3. BACK TO TOP */}
+      {/* ORDER: 1. WHATSAPP  2. AI COUNSELLOR  3. BACK TO TOP */}
       {/* ALL THREE BUTTONS MAINTAIN THE EXACT SAME SIZE */}
       {/* ============================================================ */}
       <div className="fixed bottom-6 right-4 sm:right-6 z-50 flex flex-col items-center gap-3 select-none pointer-events-auto">
@@ -186,30 +69,24 @@ export default function FloatingSupport() {
           </a>
         </div>
 
-        {/* 2. STATIC CHAT SUPPORT BUTTON */}
+        {/* 2. AI ASSISTANT FLOATING BUTTON */}
         <div className="relative group flex items-center justify-center">
           {/* DESKTOP HOVER TOOLTIP */}
           <div className="hidden sm:block absolute right-full mr-3 px-3 py-1.5 rounded-lg bg-zinc-900/95 backdrop-blur-md text-white text-xs font-medium whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none shadow-xl border border-white/10">
-            {isChatOpen ? "Close Support Chat" : "Support Chat"}
+            AI Assistant
             <span className="absolute top-1/2 -right-1 -translate-y-1/2 border-4 border-transparent border-l-zinc-900/95" />
           </div>
 
-          <button
-            onClick={() => setIsChatOpen(!isChatOpen)}
-            aria-label="Toggle Support Chat"
-            className={`w-[48px] h-[48px] rounded-full text-white shadow-xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all duration-300 cursor-pointer shrink-0 ${
-              isChatOpen
-                ? "bg-zinc-800 hover:bg-zinc-700 shadow-zinc-900/50"
-                : "bg-gradient-to-r from-[#00629f] to-[#00bcda] shadow-[#00bcda]/30 hover:shadow-[#00bcda]/50"
-            }`}
+          <Link
+            href="/ai-assistant"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open AI Assistant"
+            className="w-[48px] h-[48px] rounded-full text-white shadow-xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all duration-300 cursor-pointer shrink-0 bg-gradient-to-r from-[#00629f] to-[#00bcda] shadow-[#00bcda]/30 hover:shadow-[#00bcda]/50"
             style={{ width: "48px", height: "48px" }}
           >
-            {isChatOpen ? (
-              <X className="w-5.5 h-5.5 text-white" />
-            ) : (
-              <MessageSquare className="w-5.5 h-5.5 text-white" />
-            )}
-          </button>
+            <MessageSquare className="w-5.5 h-5.5 text-white" />
+          </Link>
         </div>
 
         {/* 3. BACK TO TOP BUTTON (SAME EXACT SIZE: 48px x 48px) */}

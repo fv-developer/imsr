@@ -1,14 +1,31 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import gsap from "gsap";
 
 export default function CustomCursor() {
+  const pathname = usePathname();
   const outerRef = useRef<HTMLDivElement>(null);
   const innerRef = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
 
+  const isNativeCursorRoute = pathname?.startsWith("/ai-assistant");
+
   useEffect(() => {
+    if (typeof document === "undefined") return;
+    if (isNativeCursorRoute) {
+      document.documentElement.classList.add("native-cursor");
+    } else {
+      document.documentElement.classList.remove("native-cursor");
+    }
+    return () => {
+      document.documentElement.classList.remove("native-cursor");
+    };
+  }, [isNativeCursorRoute]);
+
+  useEffect(() => {
+    if (isNativeCursorRoute) return;
     // Only enable custom cursor on desktop screens (with mouse pointer)
     const isMobile = window.matchMedia("(max-width: 1024px)").matches;
     if (isMobile) return;
@@ -83,7 +100,11 @@ export default function CustomCursor() {
       document.removeEventListener("mouseenter", handleMouseEnter);
       observer.disconnect();
     };
-  }, [visible]);
+  }, [visible, isNativeCursorRoute]);
+
+  if (isNativeCursorRoute) {
+    return null;
+  }
 
   return (
     <div className={`hidden lg:block pointer-events-none fixed inset-0 z-[9999] transition-opacity duration-300 ${visible ? "opacity-100" : "opacity-0"}`}>
